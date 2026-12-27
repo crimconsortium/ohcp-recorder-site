@@ -57,7 +57,7 @@ function tick(c){
   say('timer',clock(seconds));$('bar').value=Math.min(1,Math.max(seconds/LIMIT,c.bytes/BYTES));
   const warning=seconds>=LIMIT-30||c.bytes>=BYTES*.85;
   if(warning!==c.warned){
-    c.warned=warning;say('notice',warning?'Approaching the recording limit. Finish your thought now.':'Microphone on. Stops at 5 minutes or near 10 MB. Stay on this tab.');
+    c.warned=warning;say('notice',warning?'Recording will stop soon. Finish your thought now.':'Your microphone is on. Switching tabs stops the recording. You can stop sooner by choosing Stop recording.');
   }
   if(seconds>=LIMIT||c.bytes>=BYTES*.95)stop(seconds>=LIMIT?'time limit':'size limit');
 }
@@ -99,7 +99,7 @@ async function begin(event){
   const ticket=++request;
   const meta={schema:'ohcp-browser-preview/1',source:'temporary browser preview',mode:'microphone',
     prompt:{bank:bank.bank,offered:bank.items.map(i=>[i.id,i.version]),route,item:item.id,version:item.version,question:item.question,displayedCues:shown},
-    permission:{version:'browser-preview-v1',affirmative:true,confirmed_utc:now(),action:event.currentTarget.textContent,statement:$('privacy').textContent+' '+$('terms').textContent,research:false,publication:false,upload:false}};
+    permission:{version:'browser-preview-v2',affirmative:true,confirmed_utc:now(),action:event.currentTarget.textContent,statement:$('purpose').textContent+' '+$('privacy').textContent+' '+$('terms').textContent,research:false,publication:false,upload:false}};
   state('asking','Waiting for permission');say('alert','');say('notice','Allow microphone access in your browser to start.');$('cancel').focus();
   let stream;
   try{

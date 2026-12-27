@@ -12,6 +12,12 @@ header,footer,.brand,.actions,.row,.tools,.tabs,.prompt>.row{display:flex;align-
 header{padding:24px 0 20px;border-bottom:1px solid var(--line)}
 .brand{font:600 var(--xl)/1.15 var(--serif);letter-spacing:-.025em;gap:12px}
 .brand:before{content:"";width:38px;height:38px;flex:none;background:url(consortium.png) center/contain no-repeat}
+.dark .brand:before{background-image:url(consortium-dark.png)}
+#timebox{white-space:nowrap;display:flex;gap:5px;align-items:baseline;font-variant-numeric:tabular-nums}
+#timebox small{font-size:var(--sm)}
+#purpose{font-size:var(--base);margin:18px 0 10px}
+.prompt>#privacy{margin-top:10px}
+@media(max-width:380px){#panel>.row{flex-wrap:wrap}}
 .actions small{font-weight:500;border-right:1px solid var(--line);padding-right:18px}
 #theme{background:none;color:var(--muted);padding:0;display:grid;place-items:center;min-width:44px}
 #theme:hover{background:var(--soft)}
