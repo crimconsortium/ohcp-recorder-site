@@ -1,5 +1,5 @@
 # OHCP Recorder
 
-Static public demonstration for the [Oral History of Criminology Project](https://www.criminologystories.com/). It uses fictional examples only. No microphone, file intake, accounts, submission endpoint or collection storage. See [credits](credits.txt).
+[Public browser preview](https://ohcprecorder.crimconsortium.com/) for the Oral History of Criminology Project. Microphone recording is optional and starts only on request. Audio stays in the tab. Submit recording only explains that submissions are closed. No intake endpoint, analytics, file export or persistent application storage.
 
-Serve this folder over HTTPS or localhost. No build process required. Do not add real stories, personal information or credentials.
+Serve this folder over HTTPS or localhost. No build required. Never commit personal data or recordings. See [credits](credits.txt).
