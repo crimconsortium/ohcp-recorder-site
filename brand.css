@@ -28,6 +28,8 @@ main>*{min-width:0}
 h1,h2,.quote{font:500 var(--hero)/1.09 var(--serif);letter-spacing:-.027em;margin:0 0 20px;text-wrap:balance}
 h1 em{color:#b45500}
 .dark h1 em{color:var(--orange)}
+#q,#q em{color:var(--ink);font-style:normal}
+.dark #q,.dark #q em{color:#fff}
 h2{font-size:var(--xl);margin:18px 0 10px}.quote{font-size:var(--lg);line-height:1.5}
 p{margin:10px 0}p:empty{margin:0}
 button,summary,input,select{cursor:pointer}
