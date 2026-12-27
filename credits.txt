@@ -1,0 +1,14 @@
+OHCP Recorder | Public demo
+Oral History of Criminology Project · CrimConsortium
+https://www.criminologystories.com/
+https://crimconsortium.com/
+
+All responses are fictional. Audio examples synthesized with FFmpeg and Flite (CMU US SLT). No voice model or speech engine included.
+Flite: Language Technologies Institute, Carnegie Mellon University. Author: Alan W Black. No endorsement implied.
+https://github.com/festvox/flite/blob/master/COPYING
+https://github.com/festvox/flite/blob/master/lang/cmu_us_slt/cmu_us_slt.c
+https://ffmpeg.org/legal.html
+
+Inter and Source Serif 4: SIL Open Font License 1.1, see Inter-OFL.txt and SourceSerif-OFL.txt.
+CrimConsortium mark adapted for light and dark backgrounds from https://jobs.crimconsortium.com/crimconsortium-logo.png.
+No license to reuse the mark, protocol or interview materials is granted here.

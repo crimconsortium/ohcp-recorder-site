@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' data:; worker-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; media-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Browse Oral History of Criminology Project questions and try the recorder with fictional stories. This demo never uses your microphone.">
+<link rel="icon" href="consortium.png">
+<link rel="canonical" href="https://recorder.crimconsortium.com/">
+<title>OHCP Recorder | Oral History of Criminology Project</title>
+<link rel="stylesheet" href="brand.css">
+<body class="exercise">
+<header><div class="brand">OHCP Recorder</div><div class="actions"><small id="mode">Public demo</small><button id="theme" title="Switch to dark mode" aria-label="Switch to dark mode"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g></svg></button></div></header>
+<main><div class="prompt">
+<div class="tools"><span class="label" id="topic">Fictional exercise</span><button class="link" id="browse" aria-controls="topics" aria-expanded="false">Browse questions</button></div>
+<nav id="topics" hidden aria-label="Questions by topic"></nav>
+<h1 id="q" tabindex="-1">Explore oral history questions</h1>
+<div class="context">
+<p id="cue"></p>
+<button class="link" id="follow" aria-expanded="false" aria-controls="hints" hidden>Would a follow-up help?</button>
+<div id="hints" hidden></div>
+<p class="note" id="note">Practice with a fictional voice. Your microphone stays off. Skip or stop anytime.</p>
+</div></div>
+<section id="choose" hidden>
+<div class="panel">
+<div class="tabs"><button id="voice" aria-pressed="true">Audio story</button><button id="writing" aria-pressed="false">Written story</button></div>
+<div class="pad">
+<label class="check" id="allow"><input id="agree" type="checkbox"><span id="permission">Use the supplied synthetic voice for this demo. Nothing will be submitted to OHCP.</span></label>
+<section id="deck" hidden aria-label="Audio recorder">
+<div class="row"><span id="recordState" role="status">Ready</span><span id="clock">0:00</span></div>
+<progress id="meter" max="1" value="0" aria-label="Recorded time"></progress>
+<p id="meterNote" class="note"></p>
+<button id="record">Start recording</button>
+<div id="reviewTake" hidden>
+<audio id="listen" controls preload="metadata" aria-label="Listen to your recorded take"></audio>
+<div class="row"><button id="replace">Record again</button><button class="link" id="erase">Discard</button></div>
+</div>
+<p id="takeStatus" role="status" class="note"></p>
+</section>
+<div id="words" hidden><small>Fictional written response</small><p class="quote" id="script"></p></div>
+</div></div>
+<details class="practice"><summary>How does this demo work?</summary>
+<p>This demonstration uses fictional answers, not interview excerpts. Choose Written story to read an example without sound.</p>
+<p>Start recording captures only the supplied audio in this tab. Stop early or let it finish, listen and try again. Finishing the demo discards the take. The project is not collecting recordings here.</p>
+<p>The recorder uses no analytics or accounts. GitHub Pages hosts this site and may log visits. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">Hosting privacy information</a>.</p></details>
+<p class="note" id="shortNotice">Demo only. No stories are sent or saved by this site.</p>
+<div class="row"><button id="submit">Finish demo</button><button class="link" id="skip">Skip question</button><button class="link" id="leave">Stop</button></div>
+<p id="problem" role="alert" hidden class="alert"></p></section>
+<section id="next" hidden aria-live="polite"><div class="panel"><div class="pad"><h2 tabindex="-1" id="state">Demo complete.</h2><p>Nothing was submitted or saved. You can try another question or close this page.</p></div></div>
+<div class="row"><button id="again" class="link">Another question</button></div></section>
+<noscript>Enable JavaScript to browse questions and try the fictional examples.</noscript>
+</main>
+<footer><span><a href="https://www.criminologystories.com/">Oral History of Criminology Project</a><span>OHCP Recorder · Contribute oral histories (demo)</span></span><span><a href="https://ohcpexplorer.crimconsortium.com/">OHCP Explorer · Discover oral histories</a><span><a href="https://crimconsortium.com/">CrimConsortium</a> · <a href="credits.txt">Credits</a></span></span></footer>
+<script src="brand.js"></script><script src="questions.js"></script><script src="synthetic.js"></script><script src="recorder.js"></script><script src="demo.js"></script>
+</html>
