@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ohcprecorder.crimconsortium.com/sitemap.xml

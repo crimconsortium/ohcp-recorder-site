@@ -2,15 +2,33 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; media-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://ohcprecorder-api.crimconsortium.com; media-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="The Oral History of Criminology Project preserves the history of criminology for research and public understanding. Try the recorder privately in your browser. Submissions are closed.">
+<meta name="description" content="Record short spoken answers to oral-history questions for the Oral History of Criminology Project. Invited contributors send recordings privately for review. Anyone can try the recorder; without an invitation nothing leaves the browser.">
 <link rel="icon" type="image/png" href="consortium-dark.png?v=tab2">
 <link rel="canonical" href="https://ohcprecorder.crimconsortium.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CrimConsortium">
+<meta property="og:title" content="OHCP Recorder | Oral History of Criminology Project">
+<meta property="og:description" content="Record short spoken answers to oral-history questions. Invited contributors send recordings privately for review; anyone can try the recorder without sending anything.">
+<meta property="og:url" content="https://ohcprecorder.crimconsortium.com/">
+<meta property="og:image" content="https://ohcprecorder.crimconsortium.com/consortium.png">
+<meta name="twitter:card" content="summary">
 <title>OHCP Recorder | Oral History of Criminology Project</title>
-<link rel="stylesheet" href="brand.css?v=plain3">
+<link rel="stylesheet" href="brand.css?v=live1">
 <body class="exercise">
 <header><div class="brand">OHCP Recorder</div><div class="actions"><small id="mode">Preview</small><button id="theme" title="Switch to dark mode" aria-label="Switch to dark mode"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g></svg></button></div></header>
+<section id="gate" aria-labelledby="gateTitle" hidden>
+<h2 id="gateTitle" tabindex="-1">Enter your invitation code</h2>
+<p id="gateNote">Opening your invitation link fills this in for you. If you were given a code instead, type it here: 20 letters and numbers, with or without the dashes. No name, account or password is needed.</p>
+<p class="muted" id="linkNotice">This invitation link lets whoever has it send stories. It does not prove who you are, but OHCP can see which link each story came from. If you forward it, the other person can use it too.</p>
+<p id="gateStatus" role="status"></p>
+<label for="pass" class="field">Invitation code</label>
+<input id="pass" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" aria-describedby="gateNote linkNotice gateStatus">
+<button id="unlock">Continue</button>
+<p class="muted"><a href="notice.html" target="_blank" rel="noopener noreferrer">Read the full contributor notice</a> (opens in a new tab)</p>
+<p class="muted"><button id="toPreview" class="link" type="button">Try the recorder without sending</button></p>
+</section>
 <main><div class="prompt">
 <div class="row"><span class="tag" id="topic">Local recorder</span><button id="browse" class="link" aria-expanded="false" aria-controls="questions">Browse questions</button></div>
 <nav id="questions" aria-label="Questions" hidden></nav>
@@ -19,7 +37,8 @@
 <div id="hints" hidden></div>
 <p id="purpose">The Oral History of Criminology Project (OHCP) documents the history of criminology for research and future generations.</p>
 <p class="muted" id="privacy"><strong>Preview:</strong> Submissions are closed. Your recording stays in this tab. OHCP does not receive, save or study it.</p>
-</div><div class="console"><section id="panel" aria-label="Voice recorder">
+<p class="muted" id="fullNotice" hidden><a href="notice.html" target="_blank" rel="noopener noreferrer">Read the full contributor notice</a> (opens in a new tab; your recording stays here)</p>
+</div><div class="console"><p id="handoff" role="status" hidden>Another invitation link was opened in this tab. Choose Finish, then open that link again.</p><div id="idle" role="alert" hidden><p id="idleText"></p><button id="stay" type="button">Continue</button></div><section id="panel" aria-label="Voice recorder">
 <div class="row"><span id="state" role="status">Microphone off</span><span id="timebox"><span id="timer">0:00</span><small> / 5:00</small></span></div>
 <progress value="0" max="1" id="bar" aria-label="Recording limit used"></progress>
 <div id="intro">
@@ -31,19 +50,84 @@
 <audio id="player" controls controlslist="nodownload noremoteplayback" disableremoteplayback preload="auto" aria-label="Listen to this take"></audio>
 <p class="muted" id="info"></p>
 <button id="submit" type="button" aria-describedby="privacy">Submit recording</button>
-<p id="result" role="status" tabindex="-1" hidden><strong>Nothing was sent.</strong> OHCP isn’t accepting submissions yet. Your recording is still here to replay. Closing the tab or choosing another question clears it.</p>
+<p id="result" role="status" tabindex="-1" hidden><strong>Nothing was sent.</strong> <span id="resultText">OHCP isn’t accepting submissions yet. Your recording is still here to replay. Closing the tab or choosing another question clears it.</span></p>
 <div class="row" id="after"><button id="redo" class="link">Record again</button><button id="discard" class="link">Discard</button><button id="another" class="link">Another question</button></div></div>
+<div id="consent" hidden>
+<h2 id="consentTitle" tabindex="-1">Send privately</h2>
+<p class="muted" id="consentTake"></p>
+<p class="muted" id="linkNote"></p>
+<fieldset><legend>Permissions</legend>
+<p class="muted">Tick the first two boxes to send. The third is up to you.</p>
+<label><input type="checkbox" id="c-receive"><span id="t-receive"></span></label>
+<label><input type="checkbox" id="c-keep"><span id="t-keep"></span></label>
+<label><input type="checkbox" id="c-research"><span id="t-research"></span></label>
+</fieldset>
+<fieldset><legend>Your stories</legend>
+<p class="muted">Choose whether OHCP may see that this story and others you send came from the same person.</p>
+<label><input type="radio" name="keep" id="keep-separate" value="separate"><span><span id="t-separate"></span><small id="h-separate"></small></span></label>
+<label><input type="radio" name="keep" id="keep-together" value="together"><span><span id="t-together"></span><small id="h-together"></small></span></label>
+</fieldset>
+<p id="signedNote" hidden>You are signed in for this visit. Stories you keep together join your earlier private set.</p>
+<details id="reconnect"><summary>Sent stories before? Sign in with your email (optional)</summary>
+<div id="signin" tabindex="-1">
+<p class="muted" id="signinHelp"></p>
+<div id="emailRow"><label for="email" class="field">Email address</label>
+<input id="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="name@example.org">
+<button id="sendCode" type="button">Email me a code</button><button id="changeEmail" type="button" class="link" hidden>Use a different address</button></div>
+<div id="codeRow" hidden><label for="code" class="field">6-digit code from the email</label>
+<input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" spellcheck="false">
+<button id="verifyCode" type="button">Sign in</button></div>
+<p id="signinStatus" role="status"></p>
+</div>
+</details>
+<fieldset><legend>Credit</legend>
+<p class="muted" id="h-credit"></p>
+<label for="credit-kind" class="field">Credit preference</label>
+<select id="credit-kind"><option value="none">No name</option><option value="pseudonym">Pseudonym</option><option value="real">Real name</option></select>
+<label for="credit-label" class="field" id="credit-label-text" hidden>Name to credit</label>
+<input id="credit-label" maxlength="80" autocomplete="off" spellcheck="false" aria-describedby="h-credit" hidden>
+</fieldset>
+<p class="muted"><a href="notice.html" target="_blank" rel="noopener noreferrer">Read the full contributor notice</a> (opens in a new tab)</p>
+<button id="send" type="button" disabled>Send privately</button>
+<p id="sendHint" class="muted" role="status"></p>
+<div class="row"><button id="back" class="link" type="button">Back to review</button></div>
+</div>
+<div id="receipt" hidden>
+<h2 id="receiptTitle" tabindex="-1"></h2>
+<p id="receiptText"></p>
+<p id="receiptShort">Your story number: <strong id="receiptRef"></strong></p>
+<p class="muted" id="receiptHelp">This is the reference for this recording. If you may want to ask OHCP about this story, write down these 8 characters, take a screenshot or copy the full number. Nothing is saved on this device.</p>
+<div class="row" id="copyRow"><button id="copyId" type="button" class="link">Copy story number</button><span id="copyStatus" role="status"></span></div>
+<p class="muted" id="receiptFull">Full story number <code id="receiptId"></code></p>
+<button id="retry" type="button" hidden>Retry</button>
+<button id="reviewAgain" type="button" class="link" hidden>Back to your recording</button>
+<div id="returnBox" hidden>
+<button id="enroll" type="button" class="link">Sign in to add stories later (optional)</button>
+</div>
+<div class="row"><button id="again" class="link" type="button">Another story</button></div>
+</div>
 <p id="notice" role="status"></p><div id="alert" role="alert"></div>
 </section>
 <div class="row"><button id="skip" class="link">Skip question</button><button id="end" class="link">Finish</button></div>
 <details id="help"><summary>Privacy and microphone help</summary>
+<div id="helpPreview">
 <p>This is an optional test, not an interview. Try a made-up answer. Avoid names, sensitive details and other people’s voices.</p>
 <p>Only Start recording or Record again activates your microphone, with your browser’s permission. Switching tabs stops recording and may interrupt your answer. Recording also stops at about 5 minutes or 10 MB.</p>
 <p>This page doesn’t upload or save your recording. Discard, Finish, reloading or leaving the page clears it. The site uses no analytics or accounts. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a> may log visits.</p>
 <p>If your microphone is blocked, check this site’s permissions in your browser and your device’s microphone settings. If a link opened in another app, try opening it directly in Safari, Chrome, Firefox or Edge.</p>
+<p>Invited to contribute? Open the link in your invitation email, or <button id="haveCode" class="link" type="button">enter an invitation code</button>.</p>
+</div>
+<div id="helpInvited" hidden>
+<p>Only Start recording or Record again turns on your microphone, with your browser’s permission. Switching tabs stops recording. Recording also stops at about 5 minutes or 10 MB. Listen back before you send; you can record again as often as you like.</p>
+<p>Your recording is not sent until you choose Send privately. Then the recording goes to OHCP’s private inbox, run for OHCP by Cloudflare, and a receipt appears here only once it has arrived in full. Nothing is saved on this device: no cookies or browser storage. Finish, closing the tab or 20 minutes without activity ends this visit.</p>
+<p id="helpLink"></p>
+<p>Signing in is optional. It only lets OHCP keep stories you send on different visits together. Your credit preference is private and never permission to publish.</p>
+<p>Uploads can take a few minutes on a phone connection. Keep this page open until you see the receipt. If sending fails, your recording stays here and you can retry.</p>
+<p>If your microphone is blocked, check this site’s permissions in your browser and your device’s microphone settings. If the link opened inside an email app, try opening it in Safari, Chrome, Firefox or Edge.</p>
+</div>
 </details>
 <noscript>Enable JavaScript to browse questions and record.</noscript>
 </div></main>
-<footer><span><a href="https://www.criminologystories.com/">Oral History of Criminology Project</a><span>OHCP Recorder · Contribute oral histories</span></span><span><a href="https://ohcpexplorer.crimconsortium.com/">OHCP Explorer · Discover oral histories</a><span><a href="https://crimconsortium.com/">CrimConsortium</a> · <a href="credits.txt?v=voice1">Credits</a></span></span></footer>
-<script src="brand.js?v=plain3"></script><script src="prompts.js"></script><script src="voice.js?v=2"></script>
+<footer><span><a href="https://www.criminologystories.com/">Oral History of Criminology Project</a><span>OHCP Recorder · Contribute oral histories</span></span><span><a href="https://ohcpexplorer.crimconsortium.com/">OHCP Explorer · Discover oral histories</a><span><a href="https://crimconsortium.com/">CrimConsortium</a> · <a href="notice.html" target="_blank" rel="noopener noreferrer">Contributor notice</a> · <a href="credits.txt?v=voice1">Credits</a></span></span></footer>
+<script src="brand.js?v=plain3"></script><script src="config.js?v=live1"></script><script src="prompts.js?v=live1"></script><script src="voice.js?v=live1"></script><script src="invited.js?v=live1"></script>
 </html>

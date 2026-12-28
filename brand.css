@@ -107,3 +107,35 @@ footer span span{display:block}
 @media(max-width:375px){.actions small{max-width:60px;line-height:1.2}.brand{font-size:var(--base)}}
 @media print{header,footer,#labActions,#lab .controls{display:none}main{display:block}#lab .panel{break-inside:avoid}}
  a{color:var(--burnt);text-underline-offset:3px}
+/* invited mode additions */
+#gate{max-width:560px;margin:clamp(36px,8vh,95px) auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.4vw,32px)}
+#gate h2{margin-top:0}
+label.field{display:block;margin:16px 0 6px;font-weight:600}
+#pass,#credit-label{width:100%;height:auto;min-height:44px;font:inherit;padding:8px 10px;margin:0 0 12px;background:var(--surface);color:var(--ink);border:1px solid var(--muted);border-radius:6px;cursor:text}
+#consent select,#credit-label{background:var(--surface);color:var(--ink);padding:8px 10px;border:1px solid var(--muted);border-radius:6px}
+#consent h2,#receipt h2{margin-top:0}
+fieldset{border:0;border-top:1px solid var(--line);margin:14px 0 0;padding:6px 0 0;min-width:0}
+legend{font-size:var(--xs);text-transform:uppercase;color:var(--burnt);letter-spacing:.1em;font-weight:700;padding:0 8px 0 0}
+#consent label:not(.field){margin:12px 0}#consent label small{display:block;margin-top:2px}
+#send{width:100%;min-height:51px;font-size:var(--base);margin-top:16px}
+#retry{width:100%;margin:8px 0}
+#receiptId{display:inline;font-family:monospace;margin:0;overflow-wrap:anywhere}
+#receipt{border-left:3px solid var(--orange);padding:4px 0 4px 15px}
+#reconnect button{margin-bottom:6px}
+#idle:not([hidden]){padding:10px 16px;border-left:3px solid var(--orange);background:var(--highlight);margin-bottom:14px}
+#idle p{margin:0 0 8px}
+#email,#code{width:100%;height:auto;min-height:44px;font:inherit;padding:8px 10px;margin:0 0 12px;background:var(--surface);color:var(--ink);border:1px solid var(--muted);border-radius:6px;cursor:text}
+#signin button{margin-bottom:6px}#returnBox #signin{margin-top:6px}
+#email[readonly]{background:var(--soft);color:var(--muted);cursor:default}
+#signedNote:not([hidden]){padding:10px 16px;border-left:3px solid var(--orange);background:var(--highlight);font-size:var(--sm);margin:14px 0 0}
+#changeEmail{display:block}
+#handoff:not([hidden]){padding:10px 16px;border-left:3px solid var(--orange);background:var(--highlight);font-size:var(--sm);margin:0 0 14px;font-weight:600}
+#fullNotice{margin-top:10px}#sendHint:not(:empty){margin:8px 0 0}#receiptHelp{margin-top:0}
+/* contributor notice page */
+main.doc{display:block;margin:clamp(28px,6vh,70px) 0}
+.doc h1{font-size:var(--hero);margin-bottom:24px}.doc h2{font-size:var(--xl);margin:34px 0 10px}
+.doc li{margin:6px 0}.doc ul{padding-left:1.3em}
+#send[aria-disabled=true]{background:var(--soft);color:var(--muted)}
+#receiptShort{font-size:var(--lg);margin:14px 0 4px}#receiptRef{font:600 var(--xl)/1.2 Inter;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+#copyRow{align-items:center}#copyStatus{font-size:var(--sm);color:var(--muted)}
+#gateStatus:not(:empty){padding:10px 16px;border-left:3px solid var(--orange);background:var(--highlight);font-weight:600}

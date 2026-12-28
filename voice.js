@@ -14,7 +14,9 @@ function state(next,title){
   $('end').disabled=!(idle||review||phase==='done');
   for(const id of ['submit','discard','redo','another'])$(id).disabled=!review;
   $('record').disabled=!ready;
+  show('consent',phase==='consent');show('receipt',phase==='receipt');
   if(!idle)menu(false);
+  window.OHCP_STATE?.(phase);
 }
 function clearTake(){
   player.pause();player.removeAttribute('src');player.load();
@@ -26,7 +28,7 @@ function menu(open){
   show('questions',open);$('browse').setAttribute('aria-expanded',String(open));say('browse',open?'Close questions':'Browse questions');
 }
 function choose(q,entry){
-  if(!['initial','idle','done','review'].includes(phase))return;
+  if(!['initial','idle','done','review','receipt'].includes(phase)||window.OHCP_CHOOSE?.()===false)return;
   clearTake();menu(false);item=q;route=entry;shown=[];
   say('q',q.question);say('topic',q.topic);show('follow',!!q.cues.length);$('follow').setAttribute('aria-expanded','false');
   show('hints',false);$('hints').replaceChildren();say('end','Finish');state('idle','Microphone off');
@@ -84,7 +86,7 @@ function finish(c,incomplete=false){
   take={blob,filename:'voice.'+ext,meta:{...c.meta,ended_utc:c.ended||now(),elapsed_seconds:+elapsed.toFixed(3),stop:c.reason,bytes:blob.size,mime,original:'voice.'+ext}};
   url=URL.createObjectURL(blob);player.src=url;
   say('timer',clock(elapsed));say('info',elapsed.toFixed(1)+' seconds');
-  state('review','Microphone off · review');say('notice','Listen back or record again.');
+  state('review','Microphone off · review');say('notice',window.OHCP_REVIEW||'Listen back or record again.');
   if(c.reason!=='manual')say('alert','Stopped: '+c.reason+'. The take may be partial. Check the audio or record again.');
   if(blob.size>BYTES||elapsed>LIMIT+0.5)say('alert','Stopped: '+c.reason+'. The browser ran past the test limit. The full available take was retained, not trimmed. Listen to check it.');
   player.focus();
