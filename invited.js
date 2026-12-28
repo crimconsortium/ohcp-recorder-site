@@ -259,7 +259,7 @@ $('sendCode').onclick=async()=>{
   pending(false);
   if(status===403){regate();return}
   if(status===200&&j?.sent===true){requested=email;$('email').value=email;$('email').readOnly=true;show('changeEmail',true);show('codeRow',true);$('code').value='';freeze();
-    say('signinStatus','If that address can receive email, a 6-digit code is on its way. It works for '+(j.minutes||10)+' minutes. Check your spam folder if it does not arrive. Type the code below.'+(j.simulated?' Test service: no email was sent.':''));$('code').focus();return}
+    say('signinStatus','If that address can receive email, a 6-digit code is on its way. Check your spam folder if it does not arrive. Type the code below.'+(j.simulated?' Test service: no email was sent.':''));$('code').focus();return}
   say('signinStatus',status===422?'That address could not be used. Check it and try again.':status===429?'Too many codes were requested. Wait 15 minutes and try again.':
     status===200?'A code could not be sent right now. You can still send your story without signing in.':'A code could not be requested. Check your connection and try again.');
   $('email').focus();
