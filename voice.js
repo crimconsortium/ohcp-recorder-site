@@ -88,7 +88,7 @@ function finish(c,incomplete=false){
   say('timer',clock(elapsed));say('info',elapsed.toFixed(1)+' seconds');
   state('review','Microphone off · review');say('notice',window.OHCP_REVIEW||'Listen back or record again.');
   if(c.reason!=='manual')say('alert','Stopped: '+c.reason+'. The take may be partial. Check the audio or record again.');
-  if(blob.size>BYTES||elapsed>LIMIT+0.5)say('alert','Stopped: '+c.reason+'. The browser ran past the test limit. The full available take was retained, not trimmed. Listen to check it.');
+  if(blob.size>BYTES||elapsed>LIMIT+0.5)say('alert','Stopped: '+c.reason+'. The browser ran past the recording limit. The full available take was retained, not trimmed. Listen to check it.');
   player.focus();
 }
 function cancel(){

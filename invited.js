@@ -1,7 +1,7 @@
 'use strict';
 { // one block: invitation, visit key and pending story are not reachable from other scripts or window
 // Invited mode on top of voice.js (real microphone). Without an invitation, or with OHCP_API empty,
-// nothing here runs and the page is the public preview. Secrets live in this tab's memory only.
+// nothing here runs and the page is practice only (labelled "By invitation"). Secrets live in this tab's memory only.
 const API=String(window.OHCP_API||'').replace(/\/+$/,'');
 const hex=a=>Array.from(new Uint8Array(a),b=>b.toString(16).padStart(2,'0')).join('');
 const fresh=()=>hex(crypto.getRandomValues(new Uint8Array(32)));
@@ -12,11 +12,11 @@ const IDLE_END='This visit ended after a period without activity. Nothing remain
 const LOST=' One story was not confirmed and may or may not have been received.';
 const PAUSED='Submissions are not open right now.';
 const EMAIL=/^[a-z0-9._%+-]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)+$/;
-const preview={privacy:$('privacy').innerHTML,result:$('resultText').textContent,submit:$('submit').textContent};
+const preview={privacy:$('privacy').innerHTML,result:$('resultText').innerHTML,submit:$('submit').textContent};
 const original={submit:$('submit').onclick,end:$('end').onclick,discard:$('discard').onclick,redo:$('redo').onclick};
 // on: invited mode is active. joined: '' (no set in this visit), 'visit' (a together story was sent), 'signin'
 let on=false,invitation='',visit=fresh(),joined='',notice=null,limits=null,signin=false,testMode=false,gen=0;
-let handoff=false,packet=null,busy=false,grouped=false,held=null; // grouped: a together story was received in this visit; held: an unsent take kept across a new invitation code
+let opener=null,handoff=false,packet=null,busy=false,grouped=false,held=null; // grouped: a together story was received in this visit; held: an unsent take kept across a new invitation code
 
 function api(path,headers={},body,code=invitation){
   return fetch(API+path,{method:'POST',headers:{'X-Invitation':code,...headers},body,cache:'no-store',credentials:'omit',
@@ -30,6 +30,8 @@ const lockConsent=v=>{for(const id of CONSENT)$(id).disabled=v;interlock()};
 
 // voice.js hooks
 window.OHCP_STATE=p=>{
+  // The request block closes when the link that opened it is gone (left review, Discard, Record again, closed help).
+  if(opener&&!$('request').hidden&&!opener.offsetParent)closeRequest(false);
   if(!on)return;
   $('end').disabled=busy||!['idle','review','consent','receipt'].includes(p);
   show('timebox',p!=='receipt');show('bar',p!=='receipt');
@@ -45,13 +47,13 @@ window.OHCP_CHOOSE=()=>{
 // Preview and invited texts
 function mode(invited){
   on=invited;
-  say('mode',invited?'Invited':'Preview');
+  say('mode',invited?'Invited':'By invitation');closeRequest(false);
   show('helpPreview',!invited);show('helpInvited',invited);show('fullNotice',invited);
   show('timebox',true);show('bar',true);
   if(invited){
     say('privacy',notice.before);say('submit','Continue to send');window.OHCP_REVIEW='Listen back, record again, or continue to send.';
   }else{
-    $('privacy').innerHTML=preview.privacy;say('resultText',preview.result);say('submit',preview.submit);delete window.OHCP_REVIEW;
+    $('privacy').innerHTML=preview.privacy;$('resultText').innerHTML=preview.result;codes();say('submit',preview.submit);delete window.OHCP_REVIEW;
   }
 }
 function paused(){
@@ -60,6 +62,35 @@ function paused(){
     ' You can still try the recorder: your recording stays in this tab and is not sent. Please open your invitation link again later.');
   say('resultText',PAUSED+' Your recording is still here to replay. Closing the tab or choosing another question clears it.');
 }
+// Without an inbox (config.js empty) no code can be checked, so the page offers only the email request.
+function codes(){for(const e of document.querySelectorAll('.ifCode'))e.hidden=!API}
+codes();
+// Request an invitation: one block, shown next to the link that opened it. Nothing is sent by the page.
+function openRequest(b){
+  const box=$('request');b.closest('p').after(box);box.hidden=false;say('addressStatus','');
+  for(const x of document.querySelectorAll('[data-request]'))x.setAttribute('aria-expanded',String(x===b));
+  opener=b;$('requestTitle').focus();
+}
+function closeRequest(focus){
+  $('request').hidden=true;for(const x of document.querySelectorAll('[data-request]'))x.setAttribute('aria-expanded','false');
+  if(focus&&opener&&opener.offsetParent)opener.focus();opener=null;
+}
+$('closeRequest').onclick=()=>closeRequest(true);
+$('request').onkeydown=e=>{if(e.key==='Escape')closeRequest(true)};
+$('copyAddress').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('requestAddress').textContent);say('addressStatus','Address copied.')}
+  catch{getSelection().selectAllChildren($('requestAddress'));say('addressStatus','Copying did not work here. The address is selected above; copy it from there.')}
+};
+function enterCode(){
+  if(!API)return;
+  if(['asking','recording','finishing'].includes(phase)){say('notice','Stop recording first, then enter your invitation code.');return}
+  if(!['initial','idle','review','done'].includes(phase)||phase==='review'&&!confirm('Entering a code clears this practice recording. It cannot be sent.'))return;
+  clearTake();gate();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-request],[data-code]');if(!b)return;
+  if(b.hasAttribute('data-request'))openRequest(b);else if(!on)enterCode();
+});
 function main(){
   show('gate',false);document.querySelector('main').hidden=false;
   phase='initial';choose(byID(bank.opening),'start');
@@ -95,6 +126,7 @@ function resetSignin(){
 
 // Gate
 function gate(message){
+  closeRequest(false);
   show('gate',true);document.querySelector('main').hidden=true;show('idle',false);$('unlock').disabled=false;
   if(notice)say('linkNotice',notice.link);
   say('mode','Invitation');say('gateStatus',message||'');$('pass').value='';$('pass').focus();
@@ -138,7 +170,6 @@ $('toPreview').onclick=()=>{
   if(busy||(packet&&!packet.done&&!packet.final||held)&&!confirm('Leave without sending? Your recording that has not been confirmed will be cleared.'))return;
   gen++;invitation='';packet=null;drop();notice=null;clearTake();blank();mode(false);main();
 };
-$('haveCode').onclick=()=>{if(!['initial','idle','review','done'].includes(phase)||phase==='review'&&!confirm('Entering a code clears this preview recording.'))return;clearTake();gate()};
 // A 403 may mean a different person now holds the device: start a new visit, keep only a pending retry.
 // An unsent take is kept (not sent anywhere) so the person can continue with a new code; Finish or idle end clears it.
 function regate(){
@@ -467,7 +498,7 @@ async function linked(){
   }
   if(!API){paused();say('notice',PAUSED+' Nothing will be sent.');return}
   if(!on){
-    if(take&&!confirm('Opening an invitation clears this preview recording.'))return;
+    if(take&&!confirm('Opening an invitation clears this practice recording. It cannot be sent.'))return;
     clearTake();gate();if(code){$('pass').value=code;unlock()}return;
   }
   // A different invitation never joins this visit: end it completely first, then open the new one as a new visit.
