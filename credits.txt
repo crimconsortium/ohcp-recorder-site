@@ -3,5 +3,5 @@ Oral History of Criminology Project · CrimConsortium
 https://www.criminologystories.com/
 https://crimconsortium.com/
 
-Inter and Source Serif 4: SIL Open Font License 1.1, see Inter-OFL.txt and SourceSerif-OFL.txt.
+Source Sans 3 and Source Serif 4: SIL Open Font License 1.1, see design/fonts/OFL-SourceSans3.txt and design/fonts/OFL-SourceSerif4.txt.
 No license to reuse the protocol or interview materials is granted here.

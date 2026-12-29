@@ -1,0 +1,24 @@
+/* OHCP Recorder public site: load after brand.css. Layout is untouched apart from the page width. */
+:root, :root.dark {
+  --paper: var(--ohcp-paper); --surface: var(--ohcp-paper); --ink: var(--ohcp-ink); --muted: var(--ohcp-ink-3); --line: var(--ohcp-rule); --soft: var(--ohcp-paper-2);
+  --orange: var(--ohcp-ink); --burnt: var(--ohcp-ink); --highlight: var(--ohcp-paper-2); --serif: var(--ohcp-serif);
+}
+body { width: 100%; padding-inline: var(--ohcp-gutter); font-family: var(--ohcp-sans); }
+/* The family strip sits inside the padded body, so it is pulled out to the page edges. */
+body > .ohcp-family { margin-inline: calc(-1 * var(--ohcp-gutter)); }
+button, a.button, #timer, #clock, #receiptRef { font-family: var(--ohcp-sans); }
+.brand { font-style: italic; font-weight: 400; letter-spacing: normal; }
+h1, h2, .quote { font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; }
+.tag, .label, legend { font-weight: 600; letter-spacing: var(--ohcp-caps); color: var(--ohcp-ink-3); }
+h1 em, .dark h1 em, .dark #q, .dark #q em { color: var(--ohcp-ink); }
+button:not(.link, #theme, #stop, #questions button, .choice, .tabs button), a.button { color: var(--ohcp-paper); }
+button:not(.link, #theme, #questions button, .choice, .tabs button):hover:not(:disabled), a.button:hover { background: var(--ohcp-ink-2); }
+button, a.button, #panel, .panel, article, #gate, #request, #pass, #email, #code, #credit-label, #consent select, #lab select, #lab textarea, progress { border-radius: var(--ohcp-radius); }
+#panel, .panel, article { box-shadow: none; border-color: var(--ohcp-rule-strong); }
+progress { box-shadow: inset 0 0 0 1px var(--ohcp-rule-strong); }
+#note, .prompt > .muted { max-width: none; }
+#submit:disabled, #send[aria-disabled="true"] { color: var(--ohcp-ink-3); }
+@media (max-width: 900px) { main { max-width: none; } }
+/* With no orange, "recording" is shown by a ring round the dot as well as by the word. */
+#panel:has(#stop:not([hidden])) #state::before, #deck:has(.active) #recordState::before { box-shadow: 0 0 0 3px var(--ohcp-paper), 0 0 0 5px var(--ohcp-ink); }
+progress::-webkit-progress-bar { background: transparent; }

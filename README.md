@@ -10,7 +10,7 @@ The page stores nothing on the device (no cookies or browser storage), uses no a
 
 ## Files
 
-- `index.html`, `brand.css`, `brand.js`, fonts and images: the page, in the CrimConsortium style.
+- `index.html`, `brand.css`, `brand.js`, fonts and images: the page, with the OHCP look in `design/` loaded after `brand.css`.
 - `prompts.js`: the question bank (`ohcp-ps-v1`); the inbox bundles the same file to check every submission.
 - `voice.js`: microphone capture and playback (the earlier public file plus three small hooks).
 - `invited.js`: invitation request block, invitation gate, send step, receipt, retry and sign-in.
