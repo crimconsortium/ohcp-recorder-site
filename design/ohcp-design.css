@@ -253,5 +253,14 @@ textarea.ohcp-input { min-height: 7rem; line-height: 1.55; resize: vertical; }
 .ohcp-footer-nav { display: grid; gap: 0.1rem; align-content: start; margin: 0; }
 .ohcp-footer-nav a { justify-self: start; padding-block: 0.35rem; color: var(--ohcp-ink-2); }
 
+/* 16b. Shared footer of the tools: the CrimConsortium links and sentence are the same everywhere; each tool adds its own notes below. */
+footer.ohcp-foot { display: block; max-width: none; margin: 0; padding: 1.5rem var(--ohcp-gutter); border-top: 1px solid var(--ohcp-rule); background: none; color: var(--ohcp-ink-2); font: 400 0.875rem/1.5 var(--ohcp-sans); }
+.ohcp-foot h2 { margin: 0 0 0.625rem; font: 600 var(--ohcp-text-label)/1 var(--ohcp-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ohcp-ink-2); }
+.ohcp-foot ul { display: flex; flex-wrap: wrap; gap: 0.375rem 1.25rem; margin: 0 0 1.125rem; padding: 0; list-style: none; }
+.ohcp-foot li { margin: 0; }
+.ohcp-foot ul a { color: var(--ohcp-ink); text-decoration: none; border-bottom: 1px solid var(--ohcp-rule-strong); }
+.ohcp-foot ul a:hover { border-color: var(--ohcp-ink); }
+.ohcp-foot p { max-width: none; margin: 0.25rem 0; }
+
 .ohcp-wrap[hidden], .ohcp [class*="ohcp-"][hidden] { display: none; }
-@media print { .ohcp-family, .ohcp-nav, .ohcp-theme, .ohcp-skip { display: none; } }
+@media print { .ohcp-family, .ohcp-nav, .ohcp-theme, .ohcp-skip, footer.ohcp-foot { display: none; } }

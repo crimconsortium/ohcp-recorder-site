@@ -4,10 +4,10 @@
   --orange: var(--ohcp-ink); --burnt: var(--ohcp-ink); --highlight: var(--ohcp-paper-2); --serif: var(--ohcp-serif);
 }
 body { width: 100%; padding-inline: var(--ohcp-gutter); font-family: var(--ohcp-sans); }
-/* The family strip sits inside the padded body, so it is pulled out to the page edges. */
-body > .ohcp-family { margin-inline: calc(-1 * var(--ohcp-gutter)); }
+/* The family strip and the footer sit inside the padded body, so they are pulled out to the page edges. */
+body > .ohcp-family, body > .ohcp-foot { margin-inline: calc(-1 * var(--ohcp-gutter)); }
 button, a.button, #timer, #clock, #receiptRef { font-family: var(--ohcp-sans); }
-.brand { font-style: italic; font-weight: 400; letter-spacing: normal; }
+.brand { font-style: italic; font-weight: 400; font-size: var(--ohcp-text-lg); letter-spacing: normal; }
 h1, h2, .quote { font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; }
 .tag, .label, legend { font-weight: 600; letter-spacing: var(--ohcp-caps); color: var(--ohcp-ink-3); }
 h1 em, .dark h1 em, .dark #q, .dark #q em { color: var(--ohcp-ink); }
