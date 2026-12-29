@@ -9,6 +9,7 @@
 .dark .sun{display:inline!important}
 body{background:var(--paper);color:var(--ink);font:var(--base)/1.6 Inter,Arial,sans-serif;width:min(90%,1152px);margin:auto;overflow-wrap:anywhere}
 header,footer,.brand,.actions,.row,.tools,.tabs,.prompt>.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.strip{margin:0;padding:9px 0;font-size:.95rem;line-height:1.45;border-image:linear-gradient(var(--highlight) calc(100% - 2px),var(--orange) 0) fill 0//0 100vw}
 header{padding:24px 0 20px;border-bottom:1px solid var(--line)}
 .brand{font:600 var(--xl)/1.15 var(--serif);letter-spacing:-.025em;gap:12px}
 #timebox{white-space:nowrap;display:flex;gap:5px;align-items:baseline;font-variant-numeric:tabular-nums}
